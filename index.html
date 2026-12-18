@@ -41,7 +41,7 @@ button:disabled{opacity:.45}
 .hint{color:var(--muted);font-size:13px;margin-top:8px}
 .sync{font-size:12px;color:var(--muted)}
 [hidden]{display:none!important}
-.pin{letter-spacing:.4em;text-align:center;font-size:22px}
+.pin{letter-spacing:.4em;text-align:center;font-size:22px;-webkit-text-security:disc;text-security:disc}
 a{color:var(--acc)}
 </style>
 </head>
@@ -58,15 +58,15 @@ a{color:var(--acc)}
 <section id="vSetup" class="card" hidden>
   <b>Cài đặt lần đầu</b>
   <p class="hint">Đặt mã PIN để bảo vệ khóa ký trên điện thoại này. Mỗi lần mở app sẽ hỏi PIN.</p>
-  <label>Mã PIN mới (ít nhất 4 số)</label><input id="pin1" class="pin" type="password" inputmode="numeric" autocomplete="off">
-  <label>Nhập lại PIN</label><input id="pin2" class="pin" type="password" inputmode="numeric" autocomplete="off">
+  <label>Mã PIN mới (ít nhất 4 số)</label><input id="pin1" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-mask="1">
+  <label>Nhập lại PIN</label><input id="pin2" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-mask="1">
   <button class="primary" id="btnSetup">LƯU VÀ BẮT ĐẦU</button>
   <div class="msg" id="mSetup"></div>
 </section>
 
 <!-- Khóa: nhập PIN -->
 <section id="vLock" class="card" hidden>
-  <label>Nhập mã PIN</label><input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off">
+  <label>Nhập mã PIN</label><input id="pin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-mask="1">
   <button class="primary" id="btnUnlock">MỞ</button>
   <div class="msg" id="mLock"></div>
   <p class="hint">Quên PIN? Bấm <a href="#" id="lnkReset">xóa cài đặt</a> rồi quét lại mã QR từ máy tính.</p>
