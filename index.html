@@ -80,7 +80,7 @@ a{color:var(--acc)}
     <div class="row"><button id="btnPaste">📋 Dán</button><button id="btnClear">Xóa</button></div>
     <div class="info" id="reqInfo" hidden></div>
     <label>Tên khách</label><input id="name" autocomplete="off">
-    <label>Số tiền khách đã donate (nghìn đồng, tối thiểu 60)</label><input id="amt" inputmode="numeric" placeholder="60">
+    <label>Số tiền khách donate (nghìn đồng, tùy chọn)</label><input id="amt" inputmode="numeric" placeholder="60">
     <label>Số ngày hiệu lực (trống = vĩnh viễn)</label><input id="days" inputmode="numeric" placeholder="vĩnh viễn">
     <button class="primary" id="btnIssue">TẠO MÃ MỞ KHÓA</button>
     <div class="msg" id="mIssue"></div>
@@ -249,9 +249,7 @@ $('#btnIssue').onclick = async () => {
   msg('#mIssue', ''); $('#result').hidden = true;
   let r; try { r = decodeRequest($('#req').value); } catch (e) { return msg('#mIssue', e.message, 'err'); }
   const name = $('#name').value.trim(); if (!name) return msg('#mIssue', 'Hãy nhập tên khách.', 'err');
-  const amt = Number($('#amt').value.replace(/[^\d.]/g, ''));
-  if (!(amt > 0)) return msg('#mIssue', 'Hãy nhập số tiền khách đã donate (nghìn đồng).', 'err');
-  if (amt < 60) return msg('#mIssue', `Donate ${amt}K thấp hơn mức tối thiểu 60K — không cấp mã.`, 'err');
+  const amt = Number($('#amt').value.replace(/[^\d.]/g, '')) || 0;   // tùy chọn
   const dv = $('#days').value.trim(); const days = dv ? Number(dv) : 0;
   if (dv && !(days > 0)) return msg('#mIssue', 'Số ngày không hợp lệ.', 'err');
   const payload = { product: S.p || 'viethoa', g: r.gameId, gn: r.gameName, t: r.deviceType, d: r.deviceId, name, issued: today(),
